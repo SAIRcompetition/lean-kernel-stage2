@@ -1,0 +1,13 @@
+diff --git a/Export/Parse.lean b/Export/Parse.lean
+index 1eedbab..e11b7fa 100644
+--- a/Export/Parse.lean
++++ b/Export/Parse.lean
+@@ -86,7 +86,7 @@ def addConst (name : Lean.Name) (d : Lean.ConstantInfo) : M Unit := do
+ 
+ @[inline]
+ def parseJsonObj (line : String) : M (Std.TreeMap.Raw String Json) := do
+-  let .ok (.obj obj) := Json.Parser.anyCore.run line | fail "Expected JSON object"
++  let .ok (.obj obj) := Json.parse line | fail "Expected JSON object"
+   return obj
+ 
+ def parseNameStr (json : Json) : M Name := do

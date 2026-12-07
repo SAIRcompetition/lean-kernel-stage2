@@ -1,0 +1,12 @@
+diff --git a/lakefile.toml b/lakefile.toml
+index 8b55152..f32618b 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -10,6 +10,5 @@ name = "comparator"
+ root = "Main"
+ 
+ [[require]]
+-scope = "leanprover"
+ name = "lean4export"
+-rev = "master"
++path = "../lean4export"

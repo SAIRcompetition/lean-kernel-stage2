@@ -1,0 +1,40 @@
+{
+  "description": "One accepted example per Stage 2 problem at examples/<problem>/Submission.lean; submission is the fixed result label 'example'.",
+  "cases": [
+    {
+      "problem": "keccak256",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "shamir-bgw",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "shannon",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "bft",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "ggm",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "ot-complete",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "birthday",
+      "submission": "example",
+      "expect": "accepted"
+    }
+  ]
+}

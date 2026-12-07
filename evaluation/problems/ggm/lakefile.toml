@@ -1,0 +1,22 @@
+name = "track2ggm"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2"
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Submission"
