@@ -30,7 +30,7 @@
   },
   "scoring": {
     "contract": "computation-total-v1: one leaderboard per computation problem; complete verified plans rank by T, lowest first; equal totals tie; correctness C is verification only. proof-total-v1: one leaderboard per proof problem; rank by the median proof replay P, lowest first; equal values tie",
-    "policy_source": "evaluation/problems/<id>/config.json for all seven Stage 2 problems. A computation problem's evaluation block (grouped-evaluation-v1) is sealed into each evaluation-policy-v2 cohort; a proof problem's (proof-evaluation-v1) into each proof-policy-v1 cohort.",
+    "policy_source": "evaluation/problems/<id>/config.json for all nine Stage 2 problems. A computation problem's evaluation block (grouped-evaluation-v1) is sealed into each evaluation-policy-v2 cohort; a proof problem's (proof-evaluation-v1) into each proof-policy-v1 cohort.",
     "metric_groups": [
       "perf_instructions",
       "wall_time"
@@ -45,20 +45,13 @@
   },
   "sandbox": {
     "mode": "none",
-    "note": "'none' = local dev via the landrun pass-through shim (NO sandboxing). 'container' asserts a real landrun is present and is set by the Docker image. Resource/isolation limits (memory, cpus, pids, network, non-root, kill-all-on-exit) are ENFORCED BY scripts/run_isolated.sh and the container runtime, not by the judge process. Each scored problem declares evaluation.memory_mb in its fixed config.json. The wrapper enforces that job-wide cap with zero extra swap; the judge checks the cgroup values and seals the limit into the cohort. All seven scored problems retain transitional 4096 MiB entries pending organizer confirmation. Official-host acceptance remains required for all problems. Memory changes require a new cohort and rescoring the comparison set.",
+    "note": "'none' = local dev via the landrun pass-through shim (NO sandboxing). 'container' asserts a real landrun is present and is set by the Docker image. Resource/isolation limits (memory, cpus, pids, network, non-root, kill-all-on-exit) are ENFORCED BY scripts/run_isolated.sh and the container runtime, not by the judge process. Each scored problem declares evaluation.memory_mb in its fixed config.json. The wrapper enforces that job-wide cap with zero extra swap; the judge checks the cgroup values and seals the limit into the cohort. All eleven scored problems retain transitional 4096 MiB entries pending organizer confirmation. Official-host acceptance remains required for all problems. Memory changes require a new cohort and rescoring the comparison set.",
     "cpus": 2
   },
   "toolchain": {
-    "lean": "leanprover/lean4:v4.33.1",
-    "comparator_rev": "3927ad383f208ae977c340a91c48ac9b497d2097",
-    "lean4export_rev": "15f6055e299ad5b89345e533cc2192f4cc00f659",
-    "additional": {
-      "frontier": {
-        "lean": "leanprover/lean4:v4.37.0-rc1",
-        "comparator_rev": "865edc14486c3388e9225daa971da8e157488c3e",
-        "lean4export_rev": "26cd00e9c7aee06dffe313226ada0edafb58a717",
-        "lean4export_patch": "evaluation/patches/lean4export-lean-v4.37.patch"
-      }
-    }
+    "lean": "leanprover/lean4:v4.37.0",
+    "comparator_rev": "865edc14486c3388e9225daa971da8e157488c3e",
+    "lean4export_rev": "26cd00e9c7aee06dffe313226ada0edafb58a717",
+    "lean4export_patch": "evaluation/patches/lean4export-lean-v4.37.patch"
   }
 }

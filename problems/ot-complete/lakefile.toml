@@ -9,7 +9,7 @@ warningAsError = true
 [[require]]
 name = "cslib-frontier"
 git = "https://github.com/cslib-community/cslib-frontier"
-rev = "af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2"
+rev = "99409442a349630ed854b4ff20ec0ab6e2d4e219"
 
 [[lean_lib]]
 name = "Spec"

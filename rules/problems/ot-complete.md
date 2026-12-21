@@ -1,5 +1,7 @@
 # Oblivious transfer completeness (`ot-complete`)
 
+*Stage 2 initial problem.*
+
 ## Problem Statement
 
 Prove that oblivious transfer is complete for secure multi-party computation
@@ -43,7 +45,7 @@ proof.
 
 The trusted statement is `Statement` in
 [`Spec.lean`](../../evaluation/problems/ot-complete/Spec.lean). It uses Lean
-4.37.0-rc1 with the pinned libraries cslib-frontier, CSLib and Mathlib.
+4.37.0 with the pinned libraries cslib-frontier, CSLib and Mathlib.
 
 ## The Lean Statement
 
@@ -149,35 +151,11 @@ The definitions are cslib-frontier's; they are imported, not copied.
 
 ## Source of the Statement
 
-| Library | File | Name |
+`Statement` is copied verbatim from cslib-frontier.
+
+| Item | Library | Link |
 | --- | --- | --- |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/PolyTime.lean` | `Cslib.Crypto.Protocols.MPC.exists_perfectSemiHonestPrivate_ot14_of_polyTime` |
-
-The statement is from
-[cslib-frontier](https://github.com/cslib-community/cslib-frontier) at commit
-`af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2`, which is a pinned dependency of
-this problem. The theorem's hypotheses and conclusion are copied unchanged,
-character for character. The differences are in the wrapping:
-
-- The statement here is a definition of type `Prop` with its own docstring and
-  no proof, so the theorem's binders become `∀` and `→`, and the names of the
-  four hypotheses (`hcoins`, `hn`, `hk`, `hF`) are dropped.
-- The library's module header and namespace `Cslib.Crypto.Protocols.MPC` are
-  replaced by a plain import and `open` lines; the library's own `open` line
-  is kept.
-
-Related results:
-
-| Library | File | Theorem | What it states |
-| --- | --- | --- | --- |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/Composition.lean` | `Cslib.Crypto.Protocols.MPC.perfectSemiHonestPrivateProper_gmwOT14Randomized` | For one Boolean circuit with random inputs: the protocol privately computes the circuit's randomized functionality against proper coalitions, given ideal 1-out-of-4 OT (Goldreich, Theorem 7.5.12, without the efficiency claims) |
-| cslib-frontier | same file | `…MPC.perfectSemiHonestPrivate_gmwOT14` | For one deterministic Boolean circuit: privacy against every coalition, given ideal 1-out-of-4 OT (Goldreich, Theorem 7.5.7 with Propositions 7.3.8, 7.5.9, 7.5.11) |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/CircuitEval.lean` | `…MPC.perfectSemiHonestPrivate_gmwCircuit` | GMW circuit evaluation is private given an ideal shared-multiplication functionality |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/SharedMul.lean` | `…MPC.perfectSemiHonestPrivate_twoPartyMul`, `…MPC.perfectSemiHonestPrivate_multiPartyMul` | Shared multiplication of two parties from one 1-out-of-4 OT, and of `m` parties from two-party multiplications |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/OTMultiplication.lean` | `…MPC.perfectSemiHonestPrivate_otMul2` | Two-party shared multiplication from OT is private |
-
-We found no statement of this theorem in Mathlib, CSLib or VCVio. The
-[problem index](README.md#existing-formalizations) gives the library versions.
+| Statement and proof | cslib-frontier | [`Cslib.Crypto.Protocols.MPC.exists_perfectSemiHonestPrivate_ot14_of_polyTime`](https://github.com/cslib-community/cslib-frontier/blob/99409442a349630ed854b4ff20ec0ab6e2d4e219/CslibFrontier/Crypto/Protocols/MPC/PolyTime.lean#L123) |
 
 ## Constraints and Scoring
 
@@ -193,7 +171,7 @@ set form a floor that every submission shares.
 | Watchdog per replay | <!-- c:judge.correctness_replay_timeout_seconds s -->300 s<!-- /c --> |
 
 Memory: **<!-- c:problems.ot-complete.memory_mb mib_gib -->4096 MiB (4 GiB)<!-- /c -->**. The [shared scoring rules](README.md#scoring)
-and [resource limits](../evaluation.md#evaluation-process) apply.
+and [resource limits](../evaluation.md#environment) apply.
 
 ## Submission Requirements
 
@@ -211,41 +189,14 @@ That closure contains the library's own proof,
 `Cslib.Crypto.Protocols.MPC.exists_perfectSemiHonestPrivate_ot14_of_polyTime`.
 Citing it is a valid submission; it is the complete example, and it scores
 what the example scores. A better score needs a proof that the kernel checks
-with less work: for instance a proof that depends on fewer or smaller library
-declarations, or a different argument. The
+with less work. The
 [shared submission requirements](README.md#submission) apply.
 
 ## Starter Code and Local Testing
 
 The [starter](../../problems/ot-complete/Submission.lean) is `theorem main : Statement := sorry`.
-The [complete example](../../examples/ot-complete/Submission.lean) cites the
-library theorem, so its proof is the library's. That proof follows Goldreich,
-Sections 7.3 and 7.5.2:
-
-- **Circuits.** A polynomial-time function has a family of Boolean circuits
-  that is constructible in polynomial time
-  (`Cslib.Complexity.CircuitValue.exists_uniformCircuitFamily`); this gives `C`
-  and conclusions 1 and 2.
-- **Multiplication from oblivious transfer.** Two parties holding XOR shares
-  of two bits obtain XOR shares of the product with one 1-out-of-4 oblivious
-  transfer: the sender takes a random bit as its share and offers the four
-  possible values of the receiver's share, and the receiver selects with its
-  two bits. Among `m` parties the product of two shared bits is computed from
-  two-party multiplications, one per pair of parties.
-- **Circuit evaluation.** The circuits have constant, NOT, AND and OR gates.
-  The parties share their inputs, compute constant and NOT gates on their own
-  shares, and use a shared multiplication for each AND or OR gate. Before the
-  outputs are reconstructed, the shares of each output bit are refreshed with
-  one more shared multiplication. A randomized functionality is reduced to a
-  deterministic one:
-  each party contributes random bits, and the circuit first XORs them into the
-  coin string.
-- **Privacy.** The simulator of each step is composed into a simulator of the
-  whole protocol (`perfectSemiHonestPrivateProper_gmwOT14Randomized`); this is
-  conclusion 3.
-- **Efficiency.** The run of the protocol and each simulator are written as
-  programs for the library's probabilistic machines, with a polynomial bound
-  on the number of oblivious transfers; these are conclusions 4 and 5.
+The [complete example](../../examples/ot-complete/Submission.lean) cites the library
+theorem.
 
 Install Git, Python 3.9+, and `elan`, then run from the repository root:
 

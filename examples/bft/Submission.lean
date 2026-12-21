@@ -31,9 +31,9 @@ The definitions `Protocol`, `Protocol.state`, `Protocol.decision` and
 
 ## Changes made in the port
 
-* The source is written for Lean 4.37.0-rc1 with the module system. This file is a plain file
-  for Lean 4.33.1 and Mathlib v4.33.1: the keywords `module`, `public import`, `@[expose]`,
-  `public section` and `private` are dropped.
+* The source is written for Lean 4.37.0 with the module system. This file is a plain file
+  for Lean 4.37.0 and Mathlib v4.37.0: the keywords `module`, `public import`,
+  `@[expose]`, `public section` and `private` are dropped.
 * Everything lives in the namespace `Submission`, in one file whose only import is `Spec`. The
   source declares `ownInput`, `coverState` and the lemmas about them in the namespace
   `Cslib.Distributed.Byzantine.Protocol` and calls them with dot notation (`π.coverState …`).
@@ -45,8 +45,6 @@ The definitions `Protocol`, `Protocol.state`, `Protocol.decision` and
   the cardinality lemmas for `Finset.erase`, followed by `omega` where arithmetic remains. The
   places are marked with a comment naming `finset_card`: `card_compl_toFinset_cons_le`, and three
   steps in `omResolve_eq_omResolve`.
-* `ite_eq_right` is not available in this toolchain; its two uses (`om_state_freeze`,
-  `tree_cons`) are `if_neg`.
 * The three lemmas that are `private` and undocumented in the source
   (`card_compl_toFinset_cons_le`, `tree_cons`, `omResolve_state_eq_tree`) get a one-line
   docstring.
@@ -523,7 +521,7 @@ theorem om_state_freeze (i : P) (σ : List P) :
     | [] => rfl
     | j :: τ =>
       change (if τ.length = (j :: τ).length + d then _ else _) = _
-      rw [if_neg (by simp only [List.length_cons]; omega)]
+      rw [ite_eq_right (by simp only [List.length_cons]; omega)]
       rfl
 
 /-- The entry at `j :: τ` is written in round `τ.length + 1` with what `j` sent: the entry at `τ`
@@ -540,7 +538,7 @@ def tree (t : ℕ) (i : P) (σ : List P) : Bool :=
 /-- The trees of frozen entries are faithful. -/
 theorem tree_cons {i j : P} (hj : j ∉ F) (τ : List P) :
     tree F adv x t i (j :: τ) = tree F adv x t j τ := by
-  rw [tree, om_state_cons, if_neg hj]
+  rw [tree, om_state_cons, ite_eq_right hj]
   rfl
 
 /-- After `R ≥ m + 1` rounds, `OM(m)` reads only frozen entries. -/

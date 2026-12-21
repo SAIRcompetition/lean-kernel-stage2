@@ -3,12 +3,12 @@
 set -euo pipefail
 
 EVALUATION_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SUPPORTED=(keccak256 shamir-bgw shannon bft ggm ot-complete birthday)
+SUPPORTED=(keccak256 divisorsum bell tau shamir-bgw shannon bft ggm ot-complete)
 SELECTED=()
 
 usage() {
   echo "Usage: bash evaluation/setup.sh [--problem PROBLEM ...]"
-  echo "Default: prepare all seven supported problems (${SUPPORTED[*]})."
+  echo "Default: prepare all nine supported problems (${SUPPORTED[*]})."
 }
 
 while [[ $# -gt 0 ]]; do

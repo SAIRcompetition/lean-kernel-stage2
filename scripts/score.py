@@ -101,8 +101,8 @@ def official_toolchain(problem):
 
 
 STAGE1_PROBLEMS = frozenset({
-    "keccak256",
-    "shamir-bgw", "shannon", "bft", "ggm", "ot-complete", "birthday",
+    "keccak256", "divisorsum", "bell", "tau",
+    "shamir-bgw", "shannon", "bft", "ggm", "ot-complete",
 })
 
 REMOTE_PROTOCOL = _TIMING_POLICY["remote_protocol"]

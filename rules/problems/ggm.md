@@ -1,5 +1,7 @@
 # Goldreich–Goldwasser–Micali (`ggm`)
 
+*Stage 2 initial problem.*
+
 ## Problem Statement
 
 Prove the Goldreich–Goldwasser–Micali theorem (Goldreich, Goldwasser and
@@ -33,7 +35,7 @@ proof.
 
 The trusted statement is `Statement` in
 [`Spec.lean`](../../evaluation/problems/ggm/Spec.lean). It uses Lean
-4.37.0-rc1 with the pinned libraries cslib-frontier, CSLib and Mathlib.
+4.37.0 with the pinned libraries cslib-frontier, CSLib and Mathlib.
 
 ## The Lean Statement
 
@@ -124,38 +126,11 @@ stretches every seed length, including `n = 0`.
 
 ## Source of the Statement
 
-| Library | File | Name |
+`Statement` is copied verbatim from cslib-frontier.
+
+| Item | Library | Link |
 | --- | --- | --- |
-| cslib-frontier | `CslibFrontier/Crypto/Computational/GGM/Security.lean` | `Cslib.Crypto.PseudorandomGenerator.ggm` |
-
-The statement is from
-[cslib-frontier](https://github.com/cslib-community/cslib-frontier) at commit
-`af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2`, which is a pinned dependency of
-this problem. The theorem's hypotheses and conclusion are copied unchanged,
-character for character. The differences are in the wrapping:
-
-- The statement here is a definition of type `Prop` with its own docstring and
-  no proof, so the theorem's binders become `∀` and `→`, and the names of the
-  two hypotheses (`hgenerator`, `hdouble`) are dropped.
-- The library's module header and namespace `Cslib.Crypto` are replaced by a
-  plain import and an `open` line.
-
-Related results:
-
-| Library | File | Theorem | What it states |
-| --- | --- | --- | --- |
-| cslib-frontier | `CslibFrontier/Crypto/Computational/GGM/Security.lean` | `Cslib.Crypto.GGM.pseudorandomFunction_of_indistinguishable` | The same conclusion for a polynomial-time generator with exactly `2n` output bits whose output is indistinguishable from uniform |
-| cslib-frontier | same file | `Cslib.Crypto.PseudorandomGenerator.exists_pseudorandomFunction` | Every pseudorandom generator gives a pseudorandom function: the generator is cut to `n + 1` output bits, stretched to `2n + 1` bits, and used in the tree |
-| cslib-frontier | `CslibFrontier/Crypto/Computational/GGM/Reduction.lean` | `Cslib.Crypto.GGM.reduction_advantage` | The exact loss of the reduction from an adversary with a query bound to one test of the generator |
-| cslib-frontier | `CslibFrontier/Crypto/Game/Hybrid.lean` | `Cslib.Crypto.Game.advantage_hybrid_le_sum` | Hybrid argument: the end-to-end advantage is at most the sum of the adjacent advantages |
-| cslib-frontier | `CslibFrontier/Crypto/Computational/Hybrid/Sequence.lean` | `Cslib.Crypto.sequenceTest_gap` | Distinguishing `k` independent samples reduces to distinguishing one, as an exact identity |
-| VCVio | `VCVio/StateSeparating/Hybrid.lean` | `QueryImpl.Stateful.advantage_hybrid` | Hybrid argument for a sequence of stateful oracle handlers |
-| EasyCrypt | `theories/encryption/Hybrid.ec` | `Hybrid`, `Hybrid_restr` | Hybrid argument for `q` adaptive oracle calls, as an exact identity with factor `q` |
-| EasyCrypt | `theories/crypto/GlobalHybrid.ec` | `hybrid_gen` | Hybrid argument for an indexed sequence of games |
-| Mathlib | `Mathlib/Topology/MetricSpace/Pseudo/Basic.lean` | `dist_le_range_sum_dist` | The triangle inequality along a sequence, the inequality behind every hybrid argument |
-
-We found no statement of the GGM theorem in Mathlib, CSLib or VCVio. The
-[problem index](README.md#existing-formalizations) gives the library versions.
+| Statement and proof | cslib-frontier | [`Cslib.Crypto.PseudorandomGenerator.ggm`](https://github.com/cslib-community/cslib-frontier/blob/99409442a349630ed854b4ff20ec0ab6e2d4e219/CslibFrontier/Crypto/Computational/GGM/Security.lean#L73) |
 
 ## Constraints and Scoring
 
@@ -171,7 +146,7 @@ set form a floor that every submission shares.
 | Watchdog per replay | <!-- c:judge.correctness_replay_timeout_seconds s -->300 s<!-- /c --> |
 
 Memory: **<!-- c:problems.ggm.memory_mb mib_gib -->4096 MiB (4 GiB)<!-- /c -->**. The [shared scoring rules](README.md#scoring)
-and [resource limits](../evaluation.md#evaluation-process) apply.
+and [resource limits](../evaluation.md#environment) apply.
 
 ## Submission Requirements
 
@@ -188,33 +163,13 @@ the pinned cslib-frontier, CSLib and Mathlib, and no imports outside it.
 That closure contains the library's own proof,
 `Cslib.Crypto.PseudorandomGenerator.ggm`. Citing it is a valid submission; it
 is the complete example, and it scores what the example scores. A better
-score needs a proof that the kernel checks with less work: for instance a
-proof that depends on fewer or smaller library declarations, or a different
-argument. The [shared submission requirements](README.md#submission) apply.
+score needs a proof that the kernel checks with less work. The [shared submission requirements](README.md#submission) apply.
 
 ## Starter Code and Local Testing
 
 The [starter](../../problems/ggm/Submission.lean) is `theorem main : Statement := sorry`.
 The [complete example](../../examples/ggm/Submission.lean) cites the library
-theorem, so its proof is the library's. That proof follows the original
-paper, Section 3.3:
-
-- The generator is truncated to its first `2n` output bits, which changes
-  neither the tree function nor the generator's security.
-- The tree is replaced level by level: in hybrid `j` the labels at depth `j`
-  are sampled lazily, uniform and independent, one for each prefix that a
-  query reaches, and the levels below are computed with the generator. Hybrid
-  `0` is the real game and hybrid `n` is the ideal game.
-- An adversary with a polynomial bound on its number of queries that
-  distinguishes two neighbouring hybrids distinguishes that many independent
-  generator outputs from uniform words, and by a second hybrid argument one
-  output from one uniform word. The reduction guesses the level and the
-  position, each in a range that is a power of two: the least power of two
-  that is at least 2 and above `n`, and the same for the query bound. Its
-  advantage is the adversary's divided by the product of the two ranges
-  (`Cslib.Crypto.GGM.reduction_advantage`).
-- The reduction runs in probabilistic polynomial time, so the generator's
-  security makes the adversary's advantage negligible.
+theorem.
 
 Install Git, Python 3.9+, and `elan`, then run from the repository root:
 

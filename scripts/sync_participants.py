@@ -18,9 +18,9 @@ from problem_layout import MIGRATED_PROBLEMS, evaluation_problem_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 # Problems whose fixed Spec imports pinned packages. Every such package set contains Mathlib;
-# `birthday` requires VCVio and `ggm`, `ot-complete` and `shamir-bgw` require cslib-frontier,
-# which bring Mathlib with them.
-MATHLIB_PARTICIPANT_PROBLEMS = ("bft", "birthday", "ggm", "ot-complete", "shamir-bgw")
+# `ggm`, `ot-complete` and `shamir-bgw` require cslib-frontier, which brings Mathlib with it.
+MATHLIB_PARTICIPANT_PROBLEMS = ("bell", "bft", "divisorsum", "ggm",
+                                "ot-complete", "shamir-bgw", "tau")
 CORE_PARTICIPANT_PROBLEMS = tuple(sorted(MIGRATED_PROBLEMS - set(MATHLIB_PARTICIPANT_PROBLEMS)))
 SETUP_TEMPLATE = Path(__file__).resolve().parent / "templates/participant_setup.py.in"
 

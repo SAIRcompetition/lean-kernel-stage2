@@ -17,28 +17,31 @@ The co-organizing institutions are [Lean FRO](https://lean-fro.org/) and the
 
 ## Background
 
-Stage 1 began with fundamental computational problems. Stage 2 focuses on
-cryptography. Frontier AI labs have recently made progress in cryptography. This
-brings potential risks to information security. Formal verification in
-cryptography is still thin compared with other areas of mathematics and computer
-science. There is also a lot of room to optimize how the Lean kernel checks
-proofs and computations in this field. Stage 2 is designed around this.
+Stage 1 began with fundamental computational problems. Stage 2 includes nine
+initial problems and problems supplied by the community. See
+[Problem Suggestions](rules/problem-suggestion.md). The initial problems include
+more problems in cryptography. Cryptography is important for information
+security, but formal verification in this field is still thin.
 
-Stage 2 keeps Stage 1's framework and changes the problems. It has seven
-problems: one computation problem and six proof problems. We welcome the
-community to supply problems; see
-[Problem Suggestions](rules/problem-suggestion.md).
+Stage 2 keeps Stage 1's framework and changes the problems. The initial
+problems are four computation problems and five proof problems.
 
 ## Key dates
 
-- Stage 2 pre-launch; registration, team formation, and problem suggestions open: **December 11, 2026**
-- Problem suggestions close; Stage 2 official launch, submissions open: **January 5, 2027**
-- Stage 2 submission deadline: **March 14, 2027, 23:59 AoE (UTC−12)**
+- Stage 2 official launch. Registration, team formation, problem suggestions, and submissions for the initial problems open: **December 21, 2026**
+- Real-time leaderboard starts updating and SAIR Playground opens: **December 24, 2026**
+- Problem suggestions close: **January 15, 2027**
+- Submissions open for Community Problems: **January 20, 2027**
+- Stage 2 submission deadline: **March 20, 2027, 23:59 AoE (UTC−12)**
+
+The community problems are chosen from the suggestions and published by
+January 20, 2027, which leaves two months to work on every problem.
 
 ## Quick start
 
-Install [elan](https://github.com/leanprover/elan). For **shamir-bgw**,
-**bft**, **ggm**, **ot-complete** and **birthday**, which use pinned libraries,
+Install [elan](https://github.com/leanprover/elan). For **bft**,
+**shamir-bgw**, **ggm**, **ot-complete**, **divisorsum**, **tau** and
+**bell**, which use pinned libraries,
 also install Git and Python 3.9+, and run `python3 setup.py` in the problem
 folder before `lake build`. Other problems need no separate setup.
 

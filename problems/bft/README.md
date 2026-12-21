@@ -1,4 +1,4 @@
-# BFT — participant workspace
+# Byzantine fault tolerance — participant workspace
 
 Edit `Submission.lean` and prove `theorem main : Statement`. See the
 [problem statement](../../rules/problems/bft.md) for the theorem, the Lean

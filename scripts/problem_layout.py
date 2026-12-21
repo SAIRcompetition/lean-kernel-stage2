@@ -6,12 +6,14 @@ from pathlib import Path
 
 MIGRATED_PROBLEMS = frozenset({
     "keccak256",
+    "divisorsum",
+    "bell",
+    "tau",
     "shamir-bgw",
     "shannon",
     "bft",
     "ggm",
     "ot-complete",
-    "birthday",
 })
 RETIRED_PROBLEMS = frozenset({"saw", "conv", "sha256-chain"})
 EVALUATION_PROBLEMS = MIGRATED_PROBLEMS

@@ -1,4 +1,6 @@
-# BFT (`bft`)
+# Byzantine fault tolerance (`bft`)
+
+*Stage 2 initial problem.*
 
 ## Problem Statement
 
@@ -25,8 +27,8 @@ write and no input, and the measured reduction is the kernel's check of your
 proof.
 
 The trusted statement is `Statement` in
-[`Spec.lean`](../../evaluation/problems/bft/Spec.lean). It uses Lean with the
-pinned Mathlib release v4.33.1.
+[`Spec.lean`](../../evaluation/problems/bft/Spec.lean). It uses Lean 4.37.0 with
+the pinned library Mathlib.
 
 ## The Lean Statement
 
@@ -102,48 +104,13 @@ all of them have input `v` (validity).
 
 ## Source of the Statement
 
-| Item | Library | File | Name |
-| --- | --- | --- | --- |
-| Definitions | cslib-frontier | `CslibFrontier/Computability/Distributed/Byzantine/Basic.lean` | `Cslib.Distributed.Byzantine.Protocol`, `Protocol.state`, `Protocol.decision`, `Protocol.SolvesByzantineAgreement` |
-| Statement | cslib-frontier | `CslibFrontier/Computability/Distributed/Byzantine/RecursiveOralMessages.lean` | `Cslib.Distributed.Byzantine.exists_solvesByzantineAgreement_iff` |
+`Statement` and its definitions are copied verbatim from cslib-frontier.
 
-The copy is from
-[cslib-frontier](https://github.com/cslib-community/cslib-frontier) at commit
-`af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2`. The four definitions and their
-docstrings are copied character for character, apart from the module-system
-keywords (`@[expose]`, `public section`), which a file that is not a Lean
-module does not use. The differences are in the wrapping:
-
-- The statement is a definition of type `Prop` (`Statement`) with its own
-  docstring and no proof. The theorem's binders
-  `(n t : ℕ) {R : ℕ} (hR : t + 1 ≤ R)` become
-  `∀ (n t : ℕ) {R : ℕ}, t + 1 ≤ R →`, and the equivalence that follows, itself
-  unchanged, is put in parentheses, because `→` binds tighter than `↔`.
-- The library's module header and its import of other cslib-frontier files
-  are replaced by three Mathlib imports, and the namespace is closed after the
-  four definitions; `Statement` opens it with `open … in`. The library file's
-  other declarations are not copied.
-- cslib-frontier itself is not a dependency (it needs a newer Lean). The
-  copied definitions use only Mathlib's `Finset`; the two `Fintype` modules
-  are imported so that proofs may use them.
-
-The library proves the two halves as
-`Cslib.Distributed.Byzantine.Protocol.not_solvesByzantineAgreement`
-(`NodeBound.lean`, no protocol for `2 ≤ n ≤ 3t`) and
-`Cslib.Distributed.Byzantine.solvesByzantineAgreement_om`
-(`RecursiveOralMessages.lean`, the oral-messages protocol for `n > 3t`).
-
-Related results:
-
-| Library | File | Theorem | What it states |
-| --- | --- | --- | --- |
-| cslib-frontier | `CslibFrontier/Computability/Distributed/Byzantine/RoundBound.lean` | `Cslib.Distributed.Byzantine.Protocol.not_solvesByzantineAgreement_of_rounds_le` | No protocol on `n ≥ 2` processes tolerates `t` faults in `R ≤ t` rounds (after Fischer and Lynch 1982) |
-| cslib-frontier | same file | `Cslib.Distributed.Byzantine.exists_solvesByzantineAgreement_iff_full` | The characterization in both parameters: a protocol exists exactly when `n ≤ 1`, or `3t < n` and `t + 1 ≤ R` |
-| CSLib | `Cslib/Computability/Distributed/FLP/Impossibility.lean` | `Cslib.FLP.Consensus.ge_one_not_exists` | A different result: with at least two processes, no asynchronous consensus algorithm tolerates `f ≥ 1` crash faults (Fischer, Lynch and Paterson 1985) |
-
-This problem states the bound on the number of processes and takes
-`R ≥ t + 1` as a hypothesis; the round bound is not part of it. We found no
-formalization of the bound in Mathlib, CSLib or VCVio.
+| Item | Library | Link |
+| --- | --- | --- |
+| Statement | cslib-frontier | [`Cslib.Distributed.Byzantine.exists_solvesByzantineAgreement_iff`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Computability/Distributed/Byzantine/RecursiveOralMessages.lean#L323) |
+| Definitions | cslib-frontier | [`Byzantine/Basic.lean`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Computability/Distributed/Byzantine/Basic.lean) |
+| Proof | cslib-frontier | [`Cslib.Distributed.Byzantine.Protocol.not_solvesByzantineAgreement`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Computability/Distributed/Byzantine/NodeBound.lean#L123) (`2 ≤ n ≤ 3t`), [`Cslib.Distributed.Byzantine.solvesByzantineAgreement_om`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Computability/Distributed/Byzantine/RecursiveOralMessages.lean#L308) (`n > 3t`) |
 
 ## Constraints and Scoring
 
@@ -159,7 +126,7 @@ set form a floor that every submission shares.
 | Watchdog per replay | <!-- c:judge.correctness_replay_timeout_seconds s -->300 s<!-- /c --> |
 
 Memory: **<!-- c:problems.bft.memory_mb mib_gib -->4096 MiB (4 GiB)<!-- /c -->**. The [shared scoring rules](README.md#scoring)
-and [resource limits](../evaluation.md#evaluation-process) apply.
+and [resource limits](../evaluation.md#environment) apply.
 
 ## Submission Requirements
 
@@ -178,26 +145,8 @@ it. The [shared submission requirements](README.md#submission) apply.
 ## Starter Code and Local Testing
 
 The [starter](../../problems/bft/Submission.lean) is `theorem main : Statement := sorry`.
-The [complete example](../../examples/bft/Submission.lean) proves both halves;
-it is the cslib-frontier proof, ported to this toolchain.
-
-- **Impossibility** is the covering argument of Fischer, Lynch and Merritt.
-  The processes are split into three groups `A`, `B`, `C` of at most `t`
-  processes each. Two copies of the network, one with all inputs `0` and one
-  with all inputs `1`, are wired so that every edge between `A` and `C`
-  crosses between the copies; for single processes this is the hexagon. Any
-  two adjacent groups see exactly what they would see in a run of the original
-  network in which the third group is faulty. Validity fixes the decisions of
-  `C` in copy `0` and of `A` in copy `1`, and agreement between those two
-  groups then fails.
-- **Construction** is the oral-messages algorithm `OM(t)` of Lamport, Shostak
-  and Pease, run by every process as commander in parallel through exponential
-  information gathering. Each process keeps a tree of relayed values indexed
-  by relay paths, sends its whole tree every round, and after `t + 1` rounds
-  takes recursive strict majorities. Two lemmas carry the proof: a correct
-  commander's value is obtained by every correct process, and all correct
-  processes obtain the same value for every commander.
-- For `n ≤ 1` every process decides its own input.
+The [complete example](../../examples/bft/Submission.lean) is the cslib-frontier
+proof, ported to this toolchain.
 
 Install Git, Python 3.9+, and `elan`, then run from the repository root:
 

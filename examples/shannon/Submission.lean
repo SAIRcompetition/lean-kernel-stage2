@@ -81,11 +81,11 @@ theorem nat_onto : ∀ (n : Nat) (f : Nat → Nat), (∀ x, x < n → f x < n) �
       · have : f n ≠ n := fun h' => by
           have := hinj x n (by omega) (by omega) (by omega)
           omega
-        simp only [g, h, if_true]; omega
-      · simp only [g, h, if_false]; omega
+        simp only [g, h, ite_true]; omega
+      · simp only [g, h, ite_false]; omega
     have ginj : ∀ x x', x < n → x' < n → g x = g x' → x = x' := by
       intro x x' hx hx' he
-      by_cases h : f x = n <;> by_cases h' : f x' = n <;> simp only [g, h, h', if_true, if_false] at he
+      by_cases h : f x = n <;> by_cases h' : f x' = n <;> simp only [g, h, h', ite_true, ite_false] at he
       · exact hinj x x' (by omega) (by omega) (by omega)
       · exact absurd (hinj n x' (by omega) (by omega) he) (by omega)
       · exact absurd (hinj x n (by omega) (by omega) he) (by omega)
@@ -98,13 +98,13 @@ theorem nat_onto : ∀ (n : Nat) (f : Nat → Nat), (∀ x, x < n → f x < n) �
       · obtain ⟨x, hx, hgx⟩ := ih (f y) (by omega)
         by_cases h' : f x = y
         · exact ⟨x, by omega, h'⟩
-        · simp only [g, h', if_false] at hgx
+        · simp only [g, h', ite_false] at hgx
           exact absurd (hinj x y (by omega) (by omega) hgx) (by omega)
     · obtain ⟨x, hx, hgx⟩ := ih y (by omega)
       by_cases h : f x = n
-      · simp only [g, h, if_true] at hgx
+      · simp only [g, h, ite_true] at hgx
         exact ⟨n, by omega, hgx⟩
-      · simp only [g, h, if_false] at hgx
+      · simp only [g, h, ite_false] at hgx
         exact ⟨x, by omega, hgx⟩
 
 theorem fin_onto (N : Nat) (f : Fin N → Fin N) (hf : ∀ a b, f a = f b → a = b) :
@@ -112,7 +112,7 @@ theorem fin_onto (N : Nat) (f : Fin N → Fin N) (hf : ∀ a b, f a = f b → a 
   intro y
   let F : Nat → Nat := fun x => if h : x < N then (f ⟨x, h⟩).val else 0
   have hF : ∀ x (h : x < N), F x = (f ⟨x, h⟩).val := by
-    intro x h; simp only [F, h, dif_pos]
+    intro x h; simp only [F, h, dite_eq_left]
   obtain ⟨x, hx, hFx⟩ := nat_onto N F
     (fun x hx => by rw [hF x hx]; exact (f _).isLt)
     (fun x x' hx hx' he => by
@@ -129,16 +129,16 @@ variable {N : Nat} (enc : Fin N → Fin N → Fin N) (w : Fin N → Nat)
 
 theorem le_mass {k m c : Fin N} (h : enc k m = c) : w k ≤ mass enc w m c := by
   have := le_sumFin N (fun k => if enc k m = c then w k else 0) k
-  simp only [h, if_true] at this
+  simp only [h, ite_true] at this
   exact this
 
 theorem exists_key_of_mass_pos {m c : Fin N} (h : 0 < mass enc w m c) :
     ∃ k, enc k m = c ∧ 0 < w k := by
   obtain ⟨k, hk⟩ := exists_pos_of_sumFin_pos N _ h
   by_cases he : enc k m = c
-  · simp only [he, if_true] at hk
+  · simp only [he, ite_true] at hk
     exact ⟨k, he, hk⟩
-  · simp only [he, if_false] at hk
+  · simp only [he, ite_false] at hk
     exact absurd hk (Nat.lt_irrefl 0)
 
 /-- If `k` is the only key sending `m` to `c`, the mass of `(m, c)` is `w k`. -/
@@ -147,8 +147,8 @@ theorem mass_eq_of_unique {k m c : Fin N} (h : enc k m = c)
   unfold mass
   rw [sumFin_eq_single N _ k (fun k' hk' => by
     have : ¬ enc k' m = c := fun he => hk' (hu k' he)
-    simp only [this, if_false])]
-  simp only [h, if_true]
+    simp only [this, ite_false])]
+  simp only [h, ite_true]
 
 end Mass
 

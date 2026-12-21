@@ -105,7 +105,7 @@ also asserts the pins in the Dockerfile, `scripts/run_isolated.sh`, `judge.py`,
 and the `lean-toolchain` files, which cannot carry markers.
 
 The sync check compares fixed specifications and pins without changing
-submissions. The harness checks one legal worked submission for all seven
+submissions. The harness checks one legal worked submission for all nine
 problems against `tests/harness_manifest.json`; negative fixtures and the unit
 suite are local-only and not distributed. A pass does not mean every performance
 case completed.
@@ -120,26 +120,27 @@ hard-resets its managed tool checkouts. For a dedicated location, set `TOOLS_DIR
 during setup and then apply its printed `COMPARATOR_BIN`, `LEAN4EXPORT_BIN`,
 `TIMER_BIN`, and `TOOLS_DIR` exports.
 
-### Two Lean toolchains
+### Lean toolchain
 
 Every problem pins its Lean in `lean-toolchain`. `toolchain.lean` in
-`evaluation/config.json` is the default; `toolchain.additional` lists the
-others, at present Lean <!-- c:toolchain.additional.frontier.lean lean_version -->4.37.0-rc1<!-- /c --> for the three problems that import cslib-frontier
-(`shamir-bgw`, `ggm`, `ot-complete`). Verification tools must be built with
-the Lean of the problem they check, because they read its `.olean` files. So
-setup builds a second set of the three tools under `$TOOLS_DIR/<lean tag>/`,
-and the judge selects the set from the problem's `lean-toolchain` and records
-that toolchain in the verdict's evaluation policy.
+`evaluation/config.json` is that Lean, at present <!-- c:toolchain.lean lean_version -->4.37.0<!-- /c -->. Verification tools must be built with
+the Lean of the problem they check, because they read its `.olean` files. The
+judge records the toolchain in the verdict's evaluation policy.
 
-The second set uses the last revisions of the external comparator and
+The tools are the last revisions of the external comparator and
 lean4export repositories, which were merged into Lean itself in Lean 4.35 and
-are no longer developed. To build with Lean <!-- c:toolchain.additional.frontier.lean lean_version -->4.37.0-rc1<!-- /c --> they need two small
+are no longer developed. To build with Lean <!-- c:toolchain.lean lean_version -->4.37.0<!-- /c --> they need two small
 patches: `lean4export-lean-v4.37.patch` replaces one call to a removed JSON
 parser function, and `comparator-local-lean4export.patch` makes comparator
-build against that patched checkout. The timer is the same source, built
-against the same checkout. `python3 scripts/sync_constants.py --check` verifies
-that every problem pins a listed toolchain and that the Dockerfile installs
-them.
+build against that patched checkout. Setup builds the timer from the same
+source against the same checkout, and copies the binary to
+`evaluation/judge/timer-kernel/.lake/build/bin/kernel`.
+
+A problem on another Lean needs an entry under `toolchain.additional`. Setup
+then builds a second set of the three tools under `$TOOLS_DIR/<lean tag>/`,
+and the judge selects the set from the problem's `lean-toolchain`.
+`python3 scripts/sync_constants.py --check` verifies that every problem pins a
+listed toolchain and that the Dockerfile installs them.
 
 ## Build the image
 
@@ -147,7 +148,7 @@ them.
 docker build -t lean-kernel-judge .
 ```
 
-The Ubuntu <!-- c:environment.ubuntu -->24.04<!-- /c --> image pins Lean <!-- c:toolchain.lean lean_version -->4.33.1<!-- /c --> and Lean <!-- c:toolchain.additional.frontier.lean lean_version -->4.37.0-rc1<!-- /c -->, and gates with
+The Ubuntu <!-- c:environment.ubuntu -->24.04<!-- /c --> image pins Lean <!-- c:toolchain.lean lean_version -->4.37.0<!-- /c --> and gates with
 `--quick --count 2 --timeout 300` using two workers. Use
 `--build-arg HARNESS_JOBS=1` to lower concurrency without reducing coverage.
 Any `prebuilt-tools/` binaries must match the image's Linux platform and pinned
@@ -165,7 +166,7 @@ results with another. Direct integrations invoke `evaluation/judge/judge.py`.
 ## Export a complete formal-plan candidate
 
 `scripts/export_formal_plan.py` generates a private candidate containing all
-**seven problems and their configured cases**. A proof problem contributes its
+**nine problems and their configured cases**. A proof problem contributes its
 policy only: it has no cases and no answer bundle. It uses the judge's canonical plan
 and cohort builders, independent Python reference implementations, and the
 official scorer validator. Every configured case and problem memory limit is
@@ -177,8 +178,8 @@ Use a dedicated clean host checkout at the **same full commit SHA as the image**
 The exporter verifies the Git revision and tracked state before and after
 generation and refuses extra files in hashed problem workspaces. Run it on the
 host, not inside the image, which lacks Git metadata. The full image must retain
-all seven evaluator workspaces, worked examples, five dependency
-closures (`shamir-bgw`, `bft`, `ggm`, `ot-complete`, `birthday`), and the full build gate. Standard evaluation builds each submitted
+all nine evaluator workspaces, worked examples, seven dependency
+closures (`bft`, `shamir-bgw`, `ggm`, `ot-complete`, `divisorsum`, `tau`, `bell`), and the full build gate. Standard evaluation builds each submitted
 file; this process neither stores reusable submission `.olean` files nor enables
 Light submissions.
 
@@ -192,14 +193,14 @@ docker build --build-arg HARNESS_JOBS=1 \
 IMAGE_ID="$(docker image inspect --format '{{.Id}}' "lean-kernel-judge:$REVISION")"
 ```
 
-The image build prepares the dependency closures of the five problems with
+The image build prepares the dependency closures of the seven problems with
 pinned libraries and stops if a closure differs from its tracked
-`dependency-lock.json`. The closures of `birthday`, `shamir-bgw`, `ggm` and
-`ot-complete` contain modules compiled from source: VCVio for `birthday`,
-CSLib and cslib-frontier for the other three, and the packages they require
+`dependency-lock.json`. The closures of `shamir-bgw`, `ggm` and
+`ot-complete` contain modules compiled from source: CSLib and cslib-frontier,
+and the packages they require
 other than Mathlib. Compiling them takes several minutes per problem, and each
-of the four downloads the complete Mathlib cache (`bft` downloads only the
-Mathlib modules that its `Spec.lean` imports). Their locks were generated
+of the three downloads the complete Mathlib cache (`bft`, `divisorsum`, `tau`
+and `bell` download only the Mathlib modules that their `Spec.lean` imports). Their locks were generated
 on macOS and have not yet been reproduced on the official Linux platform: if
 the build stops there, review the difference and regenerate the lock on that
 platform with
@@ -254,8 +255,7 @@ candidate and platform transition.
 Use a Linux host with usable hardware instruction counters, cgroup v2, and
 Landlock for the pinned sandbox. The timer opens `perf_event_open` itself;
 `perf stat` is diagnostic only. Docker alone does not establish PMU support.
-The production CPU and full host specification are not yet published; validate
-the [environment contract](../rules/evaluation.md#environment) first.
+Validate the [environment contract](../rules/evaluation.md#environment) first.
 
 Prepare a private directory and one-line UTF-8 seed file, then run one problem:
 
@@ -291,7 +291,7 @@ the universal proof or per-input kernel check of `impl n = v`.
 
 The wrapper enforces non-root execution, no network, read-only submissions, <!-- c:sandbox.cpus words -->two<!-- /c -->
 CPUs, <!-- c:environment.pids_limit -->512<!-- /c --> processes, fixed per-problem memory, and no extra swap.
-All seven problems provisionally use <!-- c:derived.memory_mb.all -->4096<!-- /c --> MiB.
+All nine problems provisionally use <!-- c:derived.memory_mb.all -->4096<!-- /c --> MiB.
 `--memory` only asserts the
 configured value. `--perfmon` adds the PMU capability but cannot guarantee a
 usable counter. Changed limits require a rebuilt image, new cohort, and full

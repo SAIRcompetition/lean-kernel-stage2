@@ -40,6 +40,8 @@ from pathlib import Path
 import re
 import sys
 
+from problem_layout import EVALUATION_PROBLEMS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 INLINE = re.compile(r"<!-- c:([^\s>]+)(?: (\w+))? -->(.*?)<!-- /c -->")
@@ -97,9 +99,11 @@ def format_value(value, fmt: str | None) -> str:
     if fmt == "date_long":
         date = dt.date.fromisoformat(value)
         return f"{date:%B} {date.day}, {date.year}"
-    if fmt == "lean_version":  # leanprover/lean4:v4.33.1 -> 4.33.1
+    if fmt == "lean_version":  # leanprover/lean4:v4.37.0 -> 4.37.0
         return value.rsplit(":v", 1)[1]
-    if fmt == "lean_tag":  # -> v4.33.1
+    if fmt == "lean_release":  # the same, without a release-candidate suffix
+        return value.rsplit(":v", 1)[1].split("-", 1)[0]
+    if fmt == "lean_tag":  # -> v4.37.0
         return value.rsplit(":", 1)[1]
     if fmt == "code7":  # `3927ad3`
         return f"`{value[:7]}`"
@@ -232,6 +236,8 @@ def check_pins(namespace: dict, root: Path = ROOT) -> list[str]:
     # pins the same Lean as its evaluator directory.
     allowed = {toolchain, *additional}
     for path in sorted(root.glob("evaluation/problems/*/lean-toolchain")):
+        if path.parent.name not in EVALUATION_PROBLEMS:
+            continue  # a withdrawn problem that remains on disk is not checked
         pin = path.read_text().strip()
         if pin not in allowed:
             problems.append(f"{path.relative_to(root)}: toolchain pin is not listed in "

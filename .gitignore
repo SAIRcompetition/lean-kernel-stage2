@@ -10,16 +10,20 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 lake-manifest.json
+!problems/bell/lake-manifest.json
+!evaluation/problems/bell/lake-manifest.json
 !problems/bft/lake-manifest.json
 !evaluation/problems/bft/lake-manifest.json
-!problems/birthday/lake-manifest.json
-!evaluation/problems/birthday/lake-manifest.json
+!problems/divisorsum/lake-manifest.json
+!evaluation/problems/divisorsum/lake-manifest.json
 !problems/ggm/lake-manifest.json
 !evaluation/problems/ggm/lake-manifest.json
 !problems/ot-complete/lake-manifest.json
 !evaluation/problems/ot-complete/lake-manifest.json
 !problems/shamir-bgw/lake-manifest.json
 !evaluation/problems/shamir-bgw/lake-manifest.json
+!problems/tau/lake-manifest.json
+!evaluation/problems/tau/lake-manifest.json
 
 # Host-prebuilt verification tools (scripts/prebuild-tools.sh)
 prebuilt-tools/
@@ -61,6 +65,15 @@ prebuilt-tools/
 /CONTRIBUTING.md
 /contributing.md
 /scripts/sync_fib_participant.py
+/evaluation/problems/nfdisc/
+/examples/nfdisc/
+/problems/nfdisc/
+/rules/problems/nfdisc.md
+/evaluation/problems/birthday/
+/examples/birthday/
+/problems/birthday/
+/rules/problems/birthday.md
+/rules/prelaunch.md
 
 # Root documentation/assets stay local; published logos live in rules/assets/.
 /docs/

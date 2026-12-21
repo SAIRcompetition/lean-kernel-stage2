@@ -15,7 +15,7 @@ replaced by an `open` line. The definitions are imported from the library,
 not copied.
 
 Source: cslib-frontier (https://github.com/cslib-community/cslib-frontier),
-commit `af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2`, theorem
+commit `99409442a349630ed854b4ff20ec0ab6e2d4e219`, theorem
 `Cslib.Crypto.PseudorandomGenerator.ggm` in
 `CslibFrontier/Crypto/Computational/GGM/Security.lean` (Copyright (c) 2026
 Samuel Schlesinger, released under the Apache 2.0 license).

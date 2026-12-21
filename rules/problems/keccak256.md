@@ -1,5 +1,7 @@
 # Keccak-256 (`keccak256`)
 
+*Stage 2 initial problem.*
+
 ## Problem Statement
 
 Compute a seeded chain in which each step applies Keccak-256 to the previous
@@ -78,8 +80,12 @@ The [test plan](../../evaluation/problems/keccak256/config.json) selects two dis
 | H2 | <!-- c:problems.keccak256.groups.1.sampling.scale -->16<!-- /c --> | <!-- c:problems.keccak256.groups.1.sampling.count -->2<!-- /c --> | <!-- c:problems.keccak256.groups.1.limits.timeout_seconds s -->60 s<!-- /c --> |
 | H3 | <!-- c:problems.keccak256.groups.2.sampling.scale -->256<!-- /c --> | <!-- c:problems.keccak256.groups.2.sampling.count -->2<!-- /c --> | <!-- c:problems.keccak256.groups.2.limits.timeout_seconds s -->120 s<!-- /c --> |
 
+These are the input sizes of the real-time leaderboard. The extended
+leaderboard uses larger inputs, whose sizes are not published before the
+submission deadline. See [Scoring](README.md#scoring).
+
 Memory: **<!-- c:problems.keccak256.memory_mb mib_gib -->4096 MiB (4 GiB)<!-- /c -->**. The [shared scoring rules](README.md#scoring)
-and [resource limits](../evaluation.md#evaluation-process) apply.
+and [resource limits](../evaluation.md#environment) apply.
 
 ## Submission Requirements
 
@@ -96,10 +102,8 @@ This problem uses core Lean without Mathlib; the
 
 ## Starter Code and Local Testing
 
-The [starter](../../problems/keccak256/Submission.lean) and
-[complete example](../../examples/keccak256/Submission.lean) keep the 25 lanes
-in a structure and fuse θ, ρ, π, χ and ι into one round, proved equivalent to
-the specification.
+Start from the [starter](../../problems/keccak256/Submission.lean). A
+[complete example](../../examples/keccak256/Submission.lean) is also provided.
 
 Install `elan`, then run from the repository root:
 
@@ -115,12 +119,7 @@ See the [participant guide](../../problems/keccak256/README.md) and
 
 ## Existing Formalizations
 
-The specification is written for this problem on `Nat` in core Lean, in the
-style of Stage 1's SHA-256 specification. Two libraries define Keccak on byte
-or bit strings; the [problem index](README.md#existing-formalizations) gives
-the library versions.
-
-| Library | File | Definition | What it is |
-| --- | --- | --- | --- |
-| VCVio | `VCVio/Algorithms/Keccak.lean` | `VCVio.Algorithms.Keccak.keccak256` | Keccak-256 of a `ByteArray` with the original padding `0x01` (rate 136) |
-| cslib-frontier | `CslibFrontier/Crypto/Primitives/Hash/Keccak.lean` | `Cslib.Crypto.Keccak.keccakP1600Rounds24`, `Cslib.Crypto.Keccak.byteSponge` | The permutation Keccak-p[1600, 24] with its five step mappings, and the sponge on byte strings with a chosen rate and domain-separation suffix |
+| Item | Library | Link |
+| --- | --- | --- |
+| Definition | VCVio | [`VCVio.Algorithms.Keccak.keccak256`](https://github.com/Verified-zkEVM/VCV-io/blob/bf4a71b6d4cc8f3177fb4e1a37eb104550dd9b26/VCVio/Algorithms/Keccak.lean#L199) |
+| Definition | cslib-frontier | [`Cslib.Crypto.Keccak.keccakP1600Rounds24`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Crypto/Primitives/Hash/Keccak.lean#L189), [`Cslib.Crypto.Keccak.byteSponge`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Crypto/Primitives/Hash/Keccak.lean#L492) |

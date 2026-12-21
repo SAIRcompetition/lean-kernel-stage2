@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export a private, sealed candidate for a seven-problem official evaluation.
+"""Export a private, sealed candidate for a nine-problem official evaluation.
 
 This prepares data only. It neither freezes submissions nor contacts a service,
 executes Lean, verifies a Docker image, or establishes host acceptance.

@@ -5,9 +5,11 @@ open System Lake DSL
 package kernel where
   version := v!"0.1.0"
 
+-- scripts/setup.sh builds this package beside its patched lean4export checkout
+-- and replaces this requirement with that local path.
 require lean4export from git
   "https://github.com/leanprover/lean4export" @
-    "15f6055e299ad5b89345e533cc2192f4cc00f659"
+    "26cd00e9c7aee06dffe313226ada0edafb58a717"
 
 target timerControlO pkg : FilePath := do
   let objectFile := pkg.buildDir / "c" / "timer_control.o"

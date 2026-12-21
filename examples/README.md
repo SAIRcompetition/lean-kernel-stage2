@@ -4,15 +4,15 @@ Each problem has one complete example in `<problem>/Submission.lean`: an
 implementation and universal proof for a computation problem, a proof of
 `Statement` for a proof problem. Examples may exceed performance limits.
 
-| Problem | Example |
-| --- | --- |
-| [Keccak-256](keccak256/Submission.lean) | The 25 lanes in a structure, with one fused round |
-| [Shamir sharing and BGW](shamir-bgw/Submission.lean) | The four library theorems, cited from CSLib and cslib-frontier |
-| [Shannon](shannon/Submission.lean) | Finite sums and a pigeonhole bijection |
-| [BFT](bft/Submission.lean) | The Fischer–Lynch–Merritt covering argument and the oral-messages protocol `OM(t)`, ported from cslib-frontier |
-| [GGM](ggm/Submission.lean) | The library theorem, cited from cslib-frontier |
-| [OT completeness](ot-complete/Submission.lean) | The library theorem, cited from cslib-frontier |
-| [Birthday bound](birthday/Submission.lean) | VCVio's union-bound induction and cslib-frontier's Maclaurin-type inequality, ported |
+- [Dirichlet divisor problem](divisorsum/Submission.lean)
+- [Ramanujan's tau function](tau/Submission.lean)
+- [Bell numbers modulo a prime](bell/Submission.lean)
+- [Keccak-256](keccak256/Submission.lean)
+- [Byzantine fault tolerance](bft/Submission.lean)
+- [Shannon's perfect secrecy theorem](shannon/Submission.lean)
+- [Shamir sharing and the BGW multiplication gate](shamir-bgw/Submission.lean)
+- [Goldreich–Goldwasser–Micali](ggm/Submission.lean)
+- [Oblivious transfer completeness](ot-complete/Submission.lean)
 
 ## Use an example
 

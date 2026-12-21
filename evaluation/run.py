@@ -13,7 +13,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 SUPPORTED_PROBLEMS = (
-    "keccak256", "shamir-bgw", "shannon", "bft", "ggm", "ot-complete", "birthday",
+    "divisorsum", "tau", "bell", "keccak256",
+    "bft", "shannon", "shamir-bgw", "ggm", "ot-complete",
 )
 
 

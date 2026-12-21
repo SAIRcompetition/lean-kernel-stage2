@@ -7,6 +7,21 @@
       "expect": "accepted"
     },
     {
+      "problem": "divisorsum",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "bell",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
+      "problem": "tau",
+      "submission": "example",
+      "expect": "accepted"
+    },
+    {
       "problem": "shamir-bgw",
       "submission": "example",
       "expect": "accepted"
@@ -28,11 +43,6 @@
     },
     {
       "problem": "ot-complete",
-      "submission": "example",
-      "expect": "accepted"
-    },
-    {
-      "problem": "birthday",
       "submission": "example",
       "expect": "accepted"
     }

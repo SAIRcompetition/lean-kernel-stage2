@@ -1,5 +1,7 @@
 # Shamir sharing and the BGW multiplication gate (`shamir-bgw`)
 
+*Stage 2 initial problem.*
+
 ## Problem Statement
 
 Prove the two results at the core of the Ben-Or–Goldwasser–Wigderson protocol
@@ -42,7 +44,7 @@ proof.
 
 The trusted statement is `Statement` in
 [`Spec.lean`](../../evaluation/problems/shamir-bgw/Spec.lean). It uses Lean
-4.37.0-rc1 with the pinned libraries cslib-frontier, CSLib and Mathlib.
+4.37.0 with the pinned libraries cslib-frontier, CSLib and Mathlib.
 
 ## The Lean Statement
 
@@ -174,45 +176,14 @@ the field is finite, so that the fresh coefficients are uniform.
 
 ## Source of the Statement
 
-| Part | Library | File | Name |
-| --- | --- | --- | --- |
-| Shamir reconstruction | CSLib | `Cslib/Crypto/Protocols/SecretSharing/Shamir.lean` | `Cslib.Crypto.Protocols.SecretSharing.Shamir.reconstruct_view_eq_secret` |
-| Shamir privacy | CSLib | same file | `Cslib.Crypto.Protocols.SecretSharing.Shamir.view_indist_of_tailSampler` |
-| Gate, correctness | cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/BGW.lean` | `Cslib.Crypto.Protocols.MPC.BGW.reconstruct_output_bgwDegreeReductionProtocol_eq_mul` |
-| Gate, privacy | cslib-frontier | same file | `Cslib.Crypto.Protocols.MPC.BGW.map_restrict_evalWith_bgwDegreeReductionProtocol` |
+`Statement` is the conjunction of four library theorems, copied verbatim. Each link is the theorem with its proof.
 
-[cslib-frontier](https://github.com/cslib-community/cslib-frontier) at commit
-`af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2` is a pinned dependency of this
-problem. It pins [CSLib](https://github.com/leanprover/cslib) at commit
-`5d861be63267a0680e6123f6a0e90a56b4c9fc22`, which is the version of the two
-Shamir theorems used here.
-
-Each theorem's hypotheses and conclusion are copied unchanged, character for
-character. The differences are in the wrapping:
-
-- Each statement here is a definition of type `Prop` with its own docstring
-  and no proof, so the theorem's binders become `∀` and `→`, and the names of
-  the hypotheses (`hs`, `h2t`, `hres`, `hI`) are dropped.
-- The section variables that the theorems use are written out:
-  `{F Party : Type*} [Field F] [Fintype Party]` for CSLib, here with the
-  universes named `u` and `v`; `{F : Type} [Field F] [Fintype F]` for
-  cslib-frontier.
-- The libraries' module headers and namespaces are replaced by a plain import
-  and `open` lines.
-- `Statement` is the conjunction of the four.
-
-Related results:
-
-| Library | File | Theorem | What it states |
-| --- | --- | --- | --- |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/MPC/BGW.lean` | `Cslib.Crypto.Protocols.MPC.BGW.output_bgwDegreeReductionProtocol_eq_share_mul` | The outputs of the gate are Shamir shares of `a · b` with explicit coefficients |
-| cslib-frontier | same file | `…BGW.reconstruct_bgwDegreeReduceShare_mul_eq_mul` | The algebra of degree reduction over any field with `2t < n`, without the protocol |
-| cslib-frontier | same file | `…BGW.reconstruct_bgwMulStep_eq_mul` | With `2t < n`, the products of the shares plus a degree-`2t` sharing of zero reconstruct to `a · b`: the first step of the two-step variant of the gate |
-| cslib-frontier | same file | `…BGW.perfectSemiHonestPrivateLe_bgwSum` | Over a finite field, perfect semi-honest privacy of the BGW sum protocol against coalitions of at most `t` parties |
-
-We found no statement of the BGW multiplication gate in Mathlib, CSLib or
-VCVio. The [problem index](README.md#existing-formalizations) gives the
-library versions.
+| Part | Library | Link |
+| --- | --- | --- |
+| Shamir reconstruction | CSLib | [`Cslib.Crypto.Protocols.SecretSharing.Shamir.reconstruct_view_eq_secret`](https://github.com/leanprover/cslib/blob/563b555c8d96cd552e9943adf7bf560801c12603/Cslib/Crypto/Protocols/SecretSharing/Shamir.lean#L318) |
+| Shamir privacy | CSLib | [`Cslib.Crypto.Protocols.SecretSharing.Shamir.view_indist_of_tailSampler`](https://github.com/leanprover/cslib/blob/563b555c8d96cd552e9943adf7bf560801c12603/Cslib/Crypto/Protocols/SecretSharing/Shamir.lean#L219) |
+| Gate, correctness | cslib-frontier | [`Cslib.Crypto.Protocols.MPC.BGW.reconstruct_output_bgwDegreeReductionProtocol_eq_mul`](https://github.com/cslib-community/cslib-frontier/blob/99409442a349630ed854b4ff20ec0ab6e2d4e219/CslibFrontier/Crypto/Protocols/MPC/BGW.lean#L418) |
+| Gate, privacy | cslib-frontier | [`Cslib.Crypto.Protocols.MPC.BGW.map_restrict_evalWith_bgwDegreeReductionProtocol`](https://github.com/cslib-community/cslib-frontier/blob/99409442a349630ed854b4ff20ec0ab6e2d4e219/CslibFrontier/Crypto/Protocols/MPC/BGW.lean#L457) |
 
 ## Constraints and Scoring
 
@@ -228,7 +199,7 @@ set form a floor that every submission shares.
 | Watchdog per replay | <!-- c:judge.correctness_replay_timeout_seconds s -->300 s<!-- /c --> |
 
 Memory: **<!-- c:problems.shamir-bgw.memory_mb mib_gib -->4096 MiB (4 GiB)<!-- /c -->**. The [shared scoring rules](README.md#scoring)
-and [resource limits](../evaluation.md#evaluation-process) apply.
+and [resource limits](../evaluation.md#environment) apply.
 
 ## Submission Requirements
 
@@ -246,35 +217,14 @@ That closure contains the libraries' own proofs: each library states its
 theorems in the file that defines the scheme or the protocol, so the
 definitions cannot be imported without them. Citing the four theorems is a
 valid submission; it is the complete example, and it scores what the example
-scores. A better score needs a proof that the kernel checks with less work:
-for instance a proof that depends on fewer or smaller library declarations,
-or a different argument. The
+scores. A better score needs a proof that the kernel checks with less work. The
 [shared submission requirements](README.md#submission) apply.
 
 ## Starter Code and Local Testing
 
 The [starter](../../problems/shamir-bgw/Submission.lean) is `theorem main : Statement := sorry`.
 The [complete example](../../examples/shamir-bgw/Submission.lean) cites the
-four library theorems, so its proofs are the libraries'.
-
-- **Shamir reconstruction.** The sharing polynomial has degree at most `t`,
-  so Lagrange interpolation through `t + 1` of its points returns it, and its
-  value at `0` is the secret.
-- **Shamir privacy.** For two secrets and a coalition of at most `t` parties
-  there is a vector `δ` of coefficients such that the shares of the first
-  secret with coefficients `c` are the shares of the second with `c + δ`;
-  this uses that the points are distinct and nonzero. The sampler does not
-  change under `c ↦ c + δ`, so the two distributions are equal.
-- **Gate, correctness.** The products of the input shares are the values of a
-  polynomial of degree at most `2t` with constant term `a · b`, and
-  `2t < m` points determine it. Lagrange reconstruction is linear and
-  commutes with sharing, so the recombined sub-shares are Shamir shares of
-  `a · b`.
-- **Gate, privacy.** A party in the coalition knows its own input and
-  coefficients. The sub-shares that the other parties send to the coalition
-  are, for each sender, at most `t` values of a random polynomial of degree at
-  most `t` with a fixed constant term; they are uniform and independent of
-  that constant term (Asharov–Lindell, Claims 3.2 and 3.4).
+four library theorems.
 
 Install Git, Python 3.9+, and `elan`, then run from the repository root:
 

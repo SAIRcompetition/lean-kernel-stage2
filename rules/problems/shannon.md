@@ -1,5 +1,7 @@
 # Shannon's perfect secrecy theorem (`shannon`)
 
+*Stage 2 initial problem.*
+
 ## Problem Statement
 
 Prove Shannon's characterization of perfect secrecy (Shannon 1949; Katz–Lindell,
@@ -80,7 +82,7 @@ that every submission shares.
 | Watchdog per replay | <!-- c:judge.correctness_replay_timeout_seconds s -->300 s<!-- /c --> |
 
 Memory: **<!-- c:problems.shannon.memory_mb mib_gib -->4096 MiB (4 GiB)<!-- /c -->**. The [shared scoring rules](README.md#scoring)
-and [resource limits](../evaluation.md#evaluation-process) apply.
+and [resource limits](../evaluation.md#environment) apply.
 
 ## Submission Requirements
 
@@ -97,11 +99,7 @@ This problem uses core Lean without Mathlib; the
 ## Starter Code and Local Testing
 
 The [starter](../../problems/shannon/Submission.lean) is `theorem main : Statement := sorry`.
-The [complete example](../../examples/shannon/Submission.lean) proves both
-directions from a few facts about `sumFin` and a pigeonhole lemma (an injective
-map `Fin N → Fin N` is onto): a key of positive weight gives every ciphertext
-positive mass; for a fixed ciphertext, choosing a key per message gives a
-bijection of `Fin N`, which forces uniqueness and then equal weights.
+A [complete example](../../examples/shannon/Submission.lean) is also provided.
 
 Install `elan`, then run from the repository root:
 
@@ -118,14 +116,12 @@ or score. See the [participant guide](../../problems/shannon/README.md) and
 
 ## Existing Formalizations
 
-No library we searched states this two-way characterization, so `Statement`
-is written for this problem. The related library results are below; the
-[problem index](README.md#existing-formalizations) gives the library versions.
+`Statement` is written for this problem. Related library theorems:
 
-| Library | File | Theorem | What it states |
-| --- | --- | --- | --- |
-| CSLib | `Cslib/Crypto/Protocols/PerfectSecrecy/Basic.lean` | `Cslib.Crypto.Protocols.PerfectSecrecy.EncScheme.perfectlySecret_keySpace_ge` | Perfect secrecy needs at least as many keys as messages (Shannon's bound) |
-| CSLib | same file | `…EncScheme.perfectlySecret_iff_ciphertextIndist` | The two definitions of perfect secrecy agree |
-| cslib-frontier | `CslibFrontier/Crypto/Protocols/PerfectSecrecy/Characterization.lean` | `…EncScheme.ciphertextIndist_ofPure_uniformOfFintype_iff` | With a uniform key, secrecy holds exactly when each ciphertext has the same number of keys for every message (Boneh–Shoup, Theorem 2.1) |
-| cslib-frontier | same file | `…EncScheme.ciphertextIndist_ofPure_uniformOfFintype_of_existsUnique` | A uniform key and exactly one key per pair `(m, c)` give secrecy |
-| VCVio | `VCVio/CryptoFoundations/SymmEncAlg.lean` | `SymmEncAlg.evalDist_perfectSecrecyCipherGivenMsgExperiment_of_uniformKey_of_bijective` | A uniform key and encryption that is a bijection in the key give a uniform ciphertext for every message (the "if" direction) |
+| Item | Library | Link |
+| --- | --- | --- |
+| Theorem | CSLib | [`Cslib.Crypto.Protocols.PerfectSecrecy.EncScheme.perfectlySecret_keySpace_ge`](https://github.com/leanprover/cslib/blob/5d861be63267a0680e6123f6a0e90a56b4c9fc22/Cslib/Crypto/Protocols/PerfectSecrecy/Basic.lean#L115) |
+| Theorem | CSLib | [`Cslib.Crypto.Protocols.PerfectSecrecy.EncScheme.perfectlySecret_iff_ciphertextIndist`](https://github.com/leanprover/cslib/blob/5d861be63267a0680e6123f6a0e90a56b4c9fc22/Cslib/Crypto/Protocols/PerfectSecrecy/Basic.lean#L77) |
+| Theorem | cslib-frontier | [`Cslib.Crypto.Protocols.PerfectSecrecy.EncScheme.ciphertextIndist_ofPure_uniformOfFintype_iff`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Crypto/Protocols/PerfectSecrecy/Characterization.lean#L103) |
+| Theorem | cslib-frontier | [`Cslib.Crypto.Protocols.PerfectSecrecy.EncScheme.ciphertextIndist_ofPure_uniformOfFintype_of_existsUnique`](https://github.com/cslib-community/cslib-frontier/blob/af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2/CslibFrontier/Crypto/Protocols/PerfectSecrecy/Characterization.lean#L123) |
+| Theorem | VCVio | [`SymmEncAlg.evalDist_perfectSecrecyCipherGivenMsgExperiment_of_uniformKey_of_bijective`](https://github.com/Verified-zkEVM/VCV-io/blob/bf4a71b6d4cc8f3177fb4e1a37eb104550dd9b26/VCVio/CryptoFoundations/SymmEncAlg.lean#L126) |

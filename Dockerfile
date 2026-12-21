@@ -29,7 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # --- elan + pinned Lean toolchain ---
 ENV ELAN_HOME=/opt/elan
 ENV PATH=/opt/elan/bin:$PATH
-ARG LEAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+ARG LEAN_TOOLCHAIN=leanprover/lean4:v4.37.0
 RUN curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
       | sh -s -- -y --default-toolchain "$LEAN_TOOLCHAIN" \
     && elan toolchain install "$LEAN_TOOLCHAIN"
@@ -39,9 +39,9 @@ ARG LANDRUN_REV=5ed4a3db3a4ad930d577215c6b9abaa19df7f99f
 RUN GOBIN=/usr/local/bin go install github.com/zouuup/landrun/cmd/landrun@${LANDRUN_REV}
 
 # --- additional Lean toolchains (toolchain.additional in evaluation/config.json) ---
-# Problems that import cslib-frontier pin a second Lean. scripts/setup.sh builds a
-# second tool set for it under $TOOLS_DIR/<lean tag>/.
-ARG ADDITIONAL_LEAN_TOOLCHAINS="leanprover/lean4:v4.37.0-rc1"
+# None at present: every problem pins LEAN_TOOLCHAIN. For a problem on another Lean,
+# scripts/setup.sh builds a second tool set under $TOOLS_DIR/<lean tag>/.
+ARG ADDITIONAL_LEAN_TOOLCHAINS=""
 RUN for toolchain in $ADDITIONAL_LEAN_TOOLCHAINS; do elan toolchain install "$toolchain"; done
 
 WORKDIR /work
@@ -76,11 +76,13 @@ RUN if [ -d prebuilt-tools/tools ]; then \
 # Participant builds run from a developer checkout, not the evaluator image;
 # package source trees and their git history need not enter the runtime image.
 RUN python3 scripts/prepare_problem_dependencies.py \
-    && rm -rf /work/lean-kernel-challenge/evaluation/problems/bft/.lake/packages \
-              /work/lean-kernel-challenge/evaluation/problems/birthday/.lake/packages \
+    && rm -rf /work/lean-kernel-challenge/evaluation/problems/bell/.lake/packages \
+              /work/lean-kernel-challenge/evaluation/problems/bft/.lake/packages \
+              /work/lean-kernel-challenge/evaluation/problems/divisorsum/.lake/packages \
               /work/lean-kernel-challenge/evaluation/problems/ggm/.lake/packages \
               /work/lean-kernel-challenge/evaluation/problems/ot-complete/.lake/packages \
-              /work/lean-kernel-challenge/evaluation/problems/shamir-bgw/.lake/packages
+              /work/lean-kernel-challenge/evaluation/problems/shamir-bgw/.lake/packages \
+              /work/lean-kernel-challenge/evaluation/problems/tau/.lake/packages
 
 # Drop build-time-only content: every cloned git repository (tool repos and lake
 # package checkouts) keeps only its working tree.  Nothing at runtime reads .git;
@@ -181,7 +183,7 @@ USER judge
 
 # Exercise the complete pinned bundle read/copy path with the runtime UID.
 # A root-only build gate cannot detect inaccessible dependency directories.
-RUN for problem in bft birthday ggm ot-complete shamir-bgw; do \
+RUN for problem in bell bft divisorsum ggm ot-complete shamir-bgw tau; do \
       python3 -c 'import sys, tempfile; from pathlib import Path; sys.path.insert(0, "scripts"); from problem_dependencies import stage_problem_dependencies; work = tempfile.TemporaryDirectory(); result = stage_problem_dependencies(Path("evaluation/problems") / sys.argv[1], Path(work.name)); print("non-root dependency staging:", sys.argv[1], result.artifact_count, "verified artifacts"); work.cleanup()' "$problem" || exit 1; \
     done
 

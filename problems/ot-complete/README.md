@@ -1,4 +1,4 @@
-# OT completeness — participant workspace
+# Oblivious transfer completeness — participant workspace
 
 Edit `Submission.lean` and prove `theorem main : Statement`. See the
 [problem statement](../../rules/problems/ot-complete.md) for the theorem, the Lean
@@ -15,7 +15,7 @@ python3 setup.py
 lake build
 ```
 
-This package uses Lean 4.37.0-rc1; elan installs it on first use. Setup prepares
+This package uses Lean 4.37.0; elan installs it on first use. Setup prepares
 the pinned cslib-frontier, CSLib and Mathlib dependencies and initially needs
 network access; it downloads the complete Mathlib cache. The first `lake build`
 compiles the CSLib and cslib-frontier modules that `Spec.lean` imports, which

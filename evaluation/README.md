@@ -9,14 +9,10 @@ Run only code you trust. The
 
 Install Python 3.9+, Git, [elan](https://github.com/leanprover/elan), and a C/C++
 toolchain; on macOS, install GNU coreutils (`brew install coreutils`). Setup needs
-network access, and builds may use several GiB; `birthday` and the three
-cslib-frontier problems each download the complete Mathlib cache, and `bft`
-downloads the Mathlib modules that its `Spec.lean` imports. Lean and the two
-Mathlib tasks (`bft`, `birthday`) are pinned to **<!-- c:toolchain.lean lean_version -->4.33.1<!-- /c -->**; the three
-cslib-frontier tasks (`shamir-bgw`, `ggm`, `ot-complete`) are pinned to
-**<!-- c:toolchain.additional.frontier.lean lean_version -->4.37.0-rc1<!-- /c -->** and are judged with a second set of tools built for that Lean. Local runs do not enforce container memory limits; the
-[official environment](../rules/evaluation.md#environment) still requires host
-validation and has no published CPU model.
+network access, and builds may use several GiB; the three
+cslib-frontier problems each download the complete Mathlib cache, and `bft`,
+`divisorsum`, `tau` and `bell` download the Mathlib modules that their
+`Spec.lean` imports. Stage 2 uses Lean **<!-- c:toolchain.lean lean_version -->4.37.0<!-- /c -->**. Local runs do not enforce container memory limits.
 
 ## Quick start
 
@@ -28,7 +24,7 @@ python3 evaluation/run.py --problem keccak256
 ```
 
 Replace `keccak256` with any [problem ID](../rules/problems/README.md). Setup
-prepares its tools and dependencies; omit `--problem` for all seven tasks. It
+prepares its tools and dependencies; omit `--problem` for all nine tasks. It
 hard-resets managed checkouts `../repro/comparator` and `../repro/lean4export`,
 and the second set under `../repro/<lean tag>/`, to pinned revisions, so keep
 other work elsewhere or use the custom locations described in
@@ -70,7 +66,7 @@ each correctness replay and case build/export 120 seconds; independent case
 budgets can make the whole run longer.
 
 The underlying override is `TIMING_TIMEOUT_SECONDS`; official evaluation forbids
-it and uses [sealed budgets](../rules/evaluation.md#evaluation-process). Unset
+it and uses [sealed budgets](maintainers.md#stage-budgets-and-task-deadlines). Unset
 `PERF_COUNT`, official seed/cohort, remote-executor, and non-wall-time settings:
 this command has no official, private-seed, or reduced-plan mode. A local pass
 does not establish official full-plan completion or hosted adoption. See

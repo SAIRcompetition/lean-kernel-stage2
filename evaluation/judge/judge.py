@@ -192,7 +192,7 @@ MEASUREMENT_CONTRACT = "kernel-replay-v2"
 FULL_REPLAY_BOUNDARY = "full-closure-replay-v1"
 TARGET_REPLAY_BOUNDARY = "target-declaration-replay-v1"
 TARGET_PROOF_ENCODING = "direct-rfl-v1-experimental"
-CHECKER_ID = f"official-kernel-replay v4.33.1 ({MEASUREMENT_CONTRACT})"
+CHECKER_ID = f"official-kernel-replay v4.37.0 ({MEASUREMENT_CONTRACT})"
 _TOOLCHAIN_FIELDS = ("lean", "comparator_rev", "lean4export_rev")
 # The tools of toolchain.lean, as configured when the judge starts.
 _DEFAULT_TOOLS = (COMPARATOR, LEAN4EXPORT_BIN, TIMER)

@@ -21,13 +21,13 @@ imported from the libraries, not copied.
 Sources:
 
 * CSLib (https://github.com/leanprover/cslib), commit
-  `5d861be63267a0680e6123f6a0e90a56b4c9fc22` (the version that cslib-frontier
+  `563b555c8d96cd552e9943adf7bf560801c12603` (the version that cslib-frontier
   pins), file `Cslib/Crypto/Protocols/SecretSharing/Shamir.lean` (Copyright
   (c) 2026 Samuel Schlesinger, released under the Apache 2.0 license),
   theorems `Cslib.Crypto.Protocols.SecretSharing.Shamir.reconstruct_view_eq_secret`
   and `Cslib.Crypto.Protocols.SecretSharing.Shamir.view_indist_of_tailSampler`.
 * cslib-frontier (https://github.com/cslib-community/cslib-frontier), commit
-  `af09e9e44fcdbc0caa9bcfd7ca94190cc29187a2`, file
+  `99409442a349630ed854b4ff20ec0ab6e2d4e219`, file
   `CslibFrontier/Crypto/Protocols/MPC/BGW.lean` (Copyright (c) 2026 Karn Seth,
   released under the Apache 2.0 license), theorems
   `Cslib.Crypto.Protocols.MPC.BGW.reconstruct_output_bgwDegreeReductionProtocol_eq_mul`
