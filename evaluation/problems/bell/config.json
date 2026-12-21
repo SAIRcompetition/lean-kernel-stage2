@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "impl_correct"
+  ],
+  "definition_names": [
+    "impl"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false,
+  "evaluation": {
+    "schema": "grouped-evaluation-v1",
+    "memory_mb": 4096,
+    "axis": {"label": "prime modulus p", "unit": "p", "input_encoding": "n = p * 2^64 + m, with 10^18 <= m <= 2 * 10^18"},
+    "groups": [
+      {
+        "id": "B1", "label": "p = 1009", "order": 1,
+        "sampling": {"kind": "uniform_int", "min": 18613764770372937580544, "max": 18614764770372937580544, "count": 2},
+        "limits": {"timeout_seconds": 30}
+      },
+      {
+        "id": "B2", "label": "p = 2003", "order": 2,
+        "sampling": {"kind": "uniform_int", "min": 36949828379640231886848, "max": 36950828379640231886848, "count": 2},
+        "limits": {"timeout_seconds": 60}
+      },
+      {
+        "id": "B3", "label": "p = 4001", "order": 3,
+        "sampling": {"kind": "uniform_int", "min": 73806423038911916015616, "max": 73807423038911916015616, "count": 2},
+        "limits": {"timeout_seconds": 120}
+      }
+    ],
+    "ranking": {"contract": "computation-total-v1", "work": "curve", "proof": "gate"}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "impl_correct"
+  ],
+  "definition_names": [
+    "impl"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false,
+  "evaluation": {
+    "schema": "grouped-evaluation-v1",
+    "memory_mb": 4096,
+    "axis": {"label": "index of Ramanujan's tau function", "unit": "n", "input_encoding": "direct Nat input"},
+    "groups": [
+      {
+        "id": "T1", "label": "Small", "order": 1,
+        "sampling": {"kind": "geometric_range", "min": 10000, "max": 20000, "count": 2, "jitter": 0.15},
+        "limits": {"timeout_seconds": 30}
+      },
+      {
+        "id": "T2", "label": "Medium", "order": 2,
+        "sampling": {"kind": "geometric_range", "min": 50000, "max": 100000, "count": 2, "jitter": 0.15},
+        "limits": {"timeout_seconds": 60}
+      },
+      {
+        "id": "T3", "label": "Large", "order": 3,
+        "sampling": {"kind": "geometric_range", "min": 200000, "max": 400000, "count": 2, "jitter": 0.15},
+        "limits": {"timeout_seconds": 120}
+      }
+    ],
+    "ranking": {"contract": "computation-total-v1", "work": "curve", "proof": "gate"}
+  }
+}
